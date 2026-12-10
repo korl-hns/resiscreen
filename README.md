@@ -85,6 +85,12 @@ npm run check -- tests/fixtures/synthetic/합성_2026_오류포함.xlsx --out ou
 - `npm run eval:recall`: 평가 전·후 파일로 재현율 계산(비공개 파일이 있을 때만)
 - `npm run bench:read -- <direct|exceljs> <파일>`: 엑셀 읽기 성능 비교
 
+## 화면 디자인(학회 공통)
+
+- `src/web/korl.css`는 학회 공통 디자인 v1의 사본입니다. 기준 파일은 `korl-hns/korl-hns.github.io` 저장소의 `design/v1/korl.css`이며, 여기서는 고치지 않습니다.
+- ResiScreen 전용 모양은 `src/web/style.css`에만 둡니다.
+- 기준 파일이 바뀌면 사본을 바꿉니다: `curl -fsSo src/web/korl.css https://korl-hns.github.io/design/v1/korl.css`
+
 ## 배포 절차
 
 GitHub에 올리기(push) 전에 **반드시** 아래 순서를 지킵니다. 공개 저장소는 커밋 이력까지 모두 공개됩니다.

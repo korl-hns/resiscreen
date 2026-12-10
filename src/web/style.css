@@ -1,105 +1,4 @@
-:root {
-  --bg: #f6f7f9;
-  --card: #ffffff;
-  --text: #1c2430;
-  --muted: #5b6676;
-  --line: #dde2e8;
-  --accent: #1f5fbf;
-  --accent-ink: #ffffff;
-  --error-bg: #fde8e8;
-  --error-ink: #a01818;
-  --warn-bg: #fff3d6;
-  --warn-ink: #7a5300;
-  --info-bg: #e7f0fb;
-  --info-ink: #1d4f8f;
-  --ok: #1d7a46;
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14181e;
-    --card: #1c222a;
-    --text: #e6eaf0;
-    --muted: #9aa5b3;
-    --line: #313a46;
-    --accent: #6aa4ff;
-    --accent-ink: #0b1220;
-    --error-bg: #3a1c1c;
-    --error-ink: #ff9b9b;
-    --warn-bg: #3a2f14;
-    --warn-ink: #ffd27a;
-    --info-bg: #182a40;
-    --info-ink: #a8c9ff;
-    --ok: #6ad29a;
-  }
-}
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 15px/1.6 system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-}
-.top,
-main,
-.foot {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-.top {
-  padding-top: 28px;
-}
-h1 {
-  font-size: 1.6rem;
-  margin: 0 0 4px;
-}
-h2 {
-  font-size: 1.15rem;
-  margin: 0 0 12px;
-}
-h3 {
-  font-size: 1rem;
-  margin: 20px 0 8px;
-}
-.tag {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 2px 8px;
-  vertical-align: middle;
-}
-.sub,
-.small {
-  color: var(--muted);
-}
-.small {
-  font-size: 0.85rem;
-}
-.notice {
-  background: var(--info-bg);
-  color: var(--info-ink);
-  border-radius: 10px;
-  padding: 12px 16px;
-  margin: 16px 0;
-}
-.notice p {
-  margin: 4px 0;
-}
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 18px;
-  margin: 16px 0;
-}
-.hidden {
-  display: none !important;
-}
+/* ResiScreen 전용 스타일. 공통 변수·기본 요소·.card/.btn 등은 korl.css(학회 공통 디자인 v1 사본)에 있다. */
 .drop {
   display: flex;
   flex-direction: column;
@@ -133,13 +32,6 @@ h3 {
   font-size: 0.9rem;
   word-break: break-all;
 }
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-top: 12px;
-}
 .options {
   margin-top: 12px;
 }
@@ -155,32 +47,6 @@ h3 {
 }
 .status.ok {
   color: var(--ok);
-}
-.btn {
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--text);
-  border-radius: 8px;
-  padding: 8px 14px;
-  font: inherit;
-  cursor: pointer;
-}
-.btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
-}
-.btn.secondary {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.btn.ghost {
-  background: transparent;
-}
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 .steps {
   list-style: none;
@@ -318,7 +184,7 @@ table.findings th {
   font-size: 0.85rem;
 }
 .rule-id {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--mono);
   font-size: 0.8rem;
   color: var(--muted);
   white-space: nowrap;
@@ -332,9 +198,6 @@ table.findings th {
   border-radius: 10px;
   padding: 10px 14px;
 }
-.foot {
-  padding-bottom: 32px;
-}
 @media print {
   .top .sub,
   .notice,
@@ -344,10 +207,6 @@ table.findings th {
   .filters,
   .foot {
     display: none !important;
-  }
-  body {
-    background: #fff;
-    color: #000;
   }
   .card {
     border: 0;
