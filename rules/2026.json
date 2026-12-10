@@ -1,0 +1,1597 @@
+{
+  "$schema": "./schema.json",
+  "status": "배포",
+  "form": {
+    "year": 2026,
+    "label": "{form_year}년도 수련실태조사 ({prev_year}년 1/1일~12/31일 실적)",
+    "signature": [
+      {
+        "sheet": "표지",
+        "cell": "B4",
+        "contains": "2026년도 수련실태조사"
+      },
+      {
+        "sheet": "전체",
+        "cell": "{A-2-1|① 총 전문의 수 (지도전문의 교육 및 여부 상관 없이 소속된 모든 전문의 수)}4",
+        "contains": "2025년 9/30일 기준"
+      },
+      {
+        "sheet": "전체",
+        "cell": "{A-1-1}3",
+        "equals": "A-1-1"
+      },
+      {
+        "sheet": "전체",
+        "cell": "{A-6-4|a. 고실성형술 혹은 유양동 삭개술, 이소골성형술 (myringoplasty 제외) 30건 미만 과락}3",
+        "equals": "A-6-4"
+      },
+      {
+        "sheet": "논문",
+        "cell": "B3",
+        "equals": "논문제목"
+      }
+    ],
+    "required_sheets": [
+      "전체",
+      "A-2-1",
+      "A-3-2",
+      "A-6",
+      "a 고실",
+      "b ESS",
+      "c 두경부악성",
+      "d T&A",
+      "e 비중격",
+      "f 환기관",
+      "g 외비성형술",
+      "h 갑상선",
+      "i 두경부양성",
+      "j 청각재활",
+      "k 수면무호흡",
+      "l LMS",
+      "B-2-3",
+      "논문"
+    ],
+    "signature_note": "연도를 구분하는 칸: 표지 B4(조사 연도), 전체 H4(전문의 수 기준일 문구). 나머지는 양식 구조 확인용. 새 연도 규칙을 만들 때 이 두 칸의 연도를 반드시 바꾼다"
+  },
+  "reference": {
+    "paper_year_note": "논문 발간연도는 실적 연도(form.year - 1)로 확정. 가이드라인의 '발간일자(2024년)'는 갱신하지 못한 오기(학회 확인(수련간사, 2026-11-27))",
+    "large_file_mb": 150,
+    "_note": "실적 기간·3~2월 기간·전문의 수 기준일·논문 연도는 form.year에서 자동 계산한다(Y-1년 1~12월, Y-1년 3월~Y년 2월 말일, Y-1년 9/30, Y-1). 실적 기간과 기준일은 매년 같다(학회 확인(수련간사, 2026-11-27)). 다르게 정해야 하면 여기에 값을 직접 적는다(적은 값이 우선)"
+  },
+  "biblio": {
+    "mailto": "entsoc@korl.or.kr",
+    "mailto_note": "Crossref polite pool 연락처 기본값(CLI에서 --mailto가 없을 때). 웹 화면은 사용자가 입력한 연락처를 쓴다. PubMed(E-utilities)에는 tool=resiscreen과 pubmed_email을 고정으로 보낸다. 이 값들은 공개 웹 번들에 들어간다",
+    "sources": [
+      "crossref",
+      "pubmed"
+    ],
+    "domestic_prefer": "crossref",
+    "max_requests_per_second": 2,
+    "crossref_max_concurrent": 1,
+    "retries": 3,
+    "backoff_ms": [
+      1000,
+      2000,
+      4000
+    ],
+    "timeout_ms": 15000,
+    "cache_ttl_days": 30,
+    "title_match": {
+      "min_similarity": 0.9,
+      "require_year_match": true,
+      "require_journal_match": true,
+      "below_threshold": "WARNING: 자동 확인 불가(후보 논문 표시)"
+    },
+    "paper_concurrency": 3,
+    "source_rps": {
+      "crossref": 1.5,
+      "pubmed": 2
+    },
+    "source_rps_note": "실측(2026-11-26): Crossref 제목 검색은 헤더상 초당 3건이지만 초당 2건·동시 2개에서 429가 반복됨. 초당 1.5건·동시 1개에서 재시도 0. PubMed는 키 없이 초당 3건 한도라 2건",
+    "pubmed_email": "entsoc@korl.or.kr",
+    "cache_ttl": {
+      "formal": 30,
+      "epub": 3,
+      "not_found": 1
+    },
+    "cache_ttl_note": "결과 종류별 유효 기간(일): 정식 출판(권·호·쪽 등 근거 있음) 30, Epub·온라인 선출판 3, 찾지 못함(후보 없음·일치 없음) 1. 네트워크 오류·시간 초과·취소는 저장하지 않음",
+    "cache_max_entries": 2000
+  },
+  "surgery_sheets": [
+    {
+      "sheet": "a 고실",
+      "label": "고실성형술",
+      "summary": "전체!{A-6-4|a. 고실성형술 혹은 유양동 삭개술, 이소골성형술 (myringoplasty 제외) 30건 미만 과락}6",
+      "total": "G1"
+    },
+    {
+      "sheet": "b ESS",
+      "label": "부비동내시경수술",
+      "summary": "전체!{A-6-4|b. 부비동 내시경수술 70건 미만 과락}6",
+      "total": "I1",
+      "side_sum_col": "H"
+    },
+    {
+      "sheet": "c 두경부악성",
+      "label": "두경부악성종양근치술",
+      "summary": "전체!{A-6-4|c. 두경부 악성종양 근치수술 5건 미만 과락}6",
+      "total": "G1"
+    },
+    {
+      "sheet": "d T&A",
+      "label": "편도·아데노이드",
+      "summary": "전체!{A-6-4|d. 편도 및 아데노이드 수술}6",
+      "total": "F1"
+    },
+    {
+      "sheet": "e 비중격",
+      "label": "비중격성형술",
+      "summary": "전체!{A-6-4|e. 비중격 성형술}6",
+      "total": "F1"
+    },
+    {
+      "sheet": "f 환기관",
+      "label": "환기관삽입술",
+      "summary": "전체!{A-6-4|f. 환기관 삽입술}6",
+      "total": "F1"
+    },
+    {
+      "sheet": "g 외비성형술",
+      "label": "외비성형술",
+      "summary": "전체!{A-6-4|g. 외비성형술}6",
+      "total": "F1"
+    },
+    {
+      "sheet": "h 갑상선",
+      "label": "갑상선 적출술",
+      "summary": "전체!{A-6-4|h. 갑상선 적출술 5건 미만 과락}6",
+      "total": "G1"
+    },
+    {
+      "sheet": "i 두경부양성",
+      "label": "두경부양성종양",
+      "summary": "전체!{A-6-4|i. 두경부 양성종물 수술}6",
+      "total": "H1"
+    },
+    {
+      "sheet": "j 청각재활",
+      "label": "청각재활",
+      "summary": "전체!{A-6-4|j. 청각 재활수술}6",
+      "total": "G1"
+    },
+    {
+      "sheet": "k 수면무호흡",
+      "label": "수면무호흡",
+      "summary": "전체!{A-6-4|k. 수면무호흡 처치 및 수술}6",
+      "total": "G1",
+      "date_col": "C"
+    },
+    {
+      "sheet": "l LMS",
+      "label": "후두미세수술",
+      "summary": "전체!{A-6-4|l. 후두 미세 수술}6",
+      "total": "G1"
+    }
+  ],
+  "rules": [
+    {
+      "id": "S-FORM-01",
+      "type": "required",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "signature": true
+      },
+      "message": "지원하지 않는 양식입니다. {form_year}년도 수련실태조사 양식인지 확인하세요.",
+      "basis": "양식 첫 시트의 연도·제목으로 지원하는 양식인지 확인",
+      "note": "양식 연도 식별(작업 지시 6.1)"
+    },
+    {
+      "id": "S-SHEET-01",
+      "type": "required",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "required_sheets": true
+      },
+      "message": "양식에 있어야 할 시트가 없습니다. 시트 이름을 바꾸거나 지우지 마세요.",
+      "basis": "작성법 3: '증빙입력'과 '입력서식'에 연결된 모든 시트를 작성"
+    },
+    {
+      "id": "S-REQ-SEL",
+      "type": "required",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "sheet": "전체",
+        "ranges": [
+          "{A-1-1}7:{A-1-2|⑤ 휴가}7",
+          "{A-2-2}7:{A-2-4}7",
+          "{A-4-1}7:{A-6-1}7",
+          "{A-7-1|① CT}7:{A-10-3|c. 상급년차(3,4년차) 당직참여 비율}7",
+          "{B-1-1}7:{B-1-6}7",
+          "{B-2-2|a. 원내 학술활동 기록 보관}7:{B-2-2|c. 학술잡지 초독회 실시}7",
+          "{B-2-2|e. 교수 또는 staff 특강 실시 (외부연자 특강 포함)}7:{B-2-2|f. 해부실습 시행 여부 (Cadaver dissection)}7",
+          "{B-5-4}7",
+          "{B-7-1}7:{B-7-4}7",
+          "{B-9-1}7:{B-10-2|④ 교육수련 프로그램의 질}7",
+          "{E-2 a|전공의 둥록자수/평가년도 2월말일 기준 전공의 현원}7"
+        ],
+        "item_code_row": 3
+      },
+      "message": "'입력방법(클릭 후 값 선택)' 칸이 비어 있습니다. 해당 칸을 눌러 값을 선택하세요.",
+      "basis": "가이드라인: 입력 값이 비어 있으면 안 됩니다. 작성법 2: '입력방법 (클릭 후 값선택)' 해당 항목 셀을 클릭하면 선택 버튼이 나오고 해당 값을 선택",
+      "exceptions": [
+        {
+          "cells": [
+            "{B-6-1|① 전공의 인적사항}7:{B-6-3}7"
+          ],
+          "moved_to": "B-6-EPORTFOLIO",
+          "basis": "2026 서류심사 가이드라인 4.6) 이포트폴리오: 본사업 시작 전이라 2026년 해당 없음. 2026 제외 확인, 2027년부터 다시 적용(학회 확인(수련간사, 2026-11-27))",
+          "basis_kind": "guideline"
+        },
+        {
+          "cells": [
+            "{A-11-2|b. a 인원 모두 90일의 출산전후 휴가를 사용하였다.}7"
+          ],
+          "moved_to": "S-REQ-SEL-COND",
+          "basis": "양식 전체!CW5 문구 'b. a 인원 모두 90일의 출산전후 휴가를 사용하였다.' — a(CV6) 인원이 있을 때만 의미가 있음",
+          "basis_kind": "form_wording"
+        },
+        {
+          "cells": [
+            "{E-1|참여율}7"
+          ],
+          "moved_to": "S-REQ-SEL-COND2, S-FX7-NA",
+          "basis": null,
+          "basis_kind": "none",
+          "note": "FV6>0이면 ERROR(S-REQ-SEL-COND2), FV6=0이면 '해당없음' 선택 안내 WARNING(S-FX7-NA). 전공의 수가 0명이면 '해당없음'이 맞음(학회 확인(수련간사, 2026-11-27))"
+        },
+        {
+          "cells": [
+            "{B-8-1}7:{B-8-2}7",
+            "{D-1 a|Admission Note 작성 상태}7:{D-1 d}7",
+            "{E-3-1}7:{E-3-4}7",
+            "{E-3-5|취업현황}7:{E-4-5}7"
+          ],
+          "basis": "양식 문구: FD4 '평가위원 의견 및 제언', FQ2 'D-1. 의무기록 충실성'(FR1 '의무기록 충실성 평가'), GD2 'E-3. 전공의와 전문의 면담', GJ2 'E-4. 종합평가'. 이 칸들은 드롭다운(데이터 유효성)이 없고 7행에 평가자용 선택지 문구('양호 (1) 불량 (2)', '자유 서술')만 있음",
+          "basis_kind": "form_wording",
+          "note": "'서류 단계에서는 비워 둔다'는 명시 문구는 없음. 현지실사·평가위원 기록 칸으로 보고 검사 범위에서 뺌"
+        }
+      ]
+    },
+    {
+      "id": "B-6-EPORTFOLIO",
+      "type": "required",
+      "level": "INFO",
+      "enabled": false,
+      "target": {
+        "sheet": "전체",
+        "ranges": [
+          "{B-6-1|① 전공의 인적사항}7:{B-6-3}7"
+        ]
+      },
+      "message": "B-6(e-Portfolio) 항목",
+      "basis": "2026 서류심사 가이드라인 4.6) 이포트폴리오: 실사 점수이며 본사업 시작 전이라 2026년 해당 없음. 2027년부터 다시 적용",
+      "note": "2026 제외 확인, 2027년부터 다시 적용(학회 확인(수련간사, 2026-11-27))"
+    },
+    {
+      "id": "S-REQ-SEL-COND",
+      "type": "required",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "sheet": "전체",
+        "cells": [
+          "{A-11-2|b. a 인원 모두 90일의 출산전후 휴가를 사용하였다.}7"
+        ],
+        "when": {
+          "cell": "{A-11-2|a. 출산전후 휴가 사용 인원}6",
+          "op": ">",
+          "value": 0
+        }
+      },
+      "message": "출산전후 휴가 사용 인원(CV6)이 있으면 'b. 90일 사용 여부'를 선택해야 합니다.",
+      "basis": "양식 전체!CW5 'b. a 인원 모두 90일의 출산전후 휴가를 사용하였다.'"
+    },
+    {
+      "id": "S-REQ-SEL-COND2",
+      "type": "required",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "sheet": "전체",
+        "cells": [
+          "{E-1|참여율}7"
+        ],
+        "when": {
+          "cell": "{E-1|전공의 수 (2025년 10/1일 기준 근무 현원)}6",
+          "op": ">",
+          "value": 0
+        }
+      },
+      "message": "E-1 참여율을 선택하세요.",
+      "basis": "E-1 참여율 드롭다운(FX7). 전공의 수(FV6)가 있으면 선택해야 함"
+    },
+    {
+      "id": "S-FX7-NA",
+      "type": "required",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "sheet": "전체",
+        "cells": [
+          "{E-1|참여율}7"
+        ],
+        "when": {
+          "cell": "{E-1|전공의 수 (2025년 10/1일 기준 근무 현원)}6",
+          "op": "<=",
+          "value": 0
+        }
+      },
+      "message": "E-1 참여율이 비어 있습니다. 해당 전공의가 없으면 '해당없음'을 선택하세요.",
+      "basis": "FX7 드롭다운 선택지에 '해당없음'이 있음(100%, 75%이상~100%미만, 50%이상~75%미만, 해당없음). 전공의 수가 0명이면 '해당없음'을 고름",
+      "note": "전공의 0명이면 '해당없음'이 맞음(학회 확인(수련간사, 2026-11-27))"
+    },
+    {
+      "id": "S-REQ-DIRECT",
+      "type": "required",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "sheet": "전체",
+        "ranges": [
+          "{A-2-1|① 총 전문의 수 (지도전문의 교육 및 여부 상관 없이 소속된 모든 전문의 수)}6:{A-2-1|② 정원책정 지도전문의 수}6",
+          "{A-2-5|① 지도전문의 수}6:{A-2-5|② 정원책정 지도전문의 수}6",
+          "{A-11-2|a. 출산전후 휴가 사용 인원}6",
+          "{B-2-1|① 2년차 미 준수 인원}6:{B-2-1|③ 4년차 미 준수 인원}6",
+          "{B-2-2|d. 타과 합동 학술집담회 실시 횟수 (영상의학과, 병리과, 기타 회당 1시간 이상 실시한 것)}6",
+          "{B-2-3|a. 2025년 외부 학술대회 총 참석 횟수}6",
+          "{B-3-1|① 2년차 미 준수 인원}6:{B-3-1|③ 4년차 미 준수 인원}6",
+          "{C-1-1|수련병원 정원책정 지도전문의로서의 경력 합산년수 (2026년 5/1일 기준)}6",
+          "{E-1|결시자}6",
+          "{E-2 a|E-learning 등록자수}6:{E-2 a|평가년도 (2026년) 2월말일 기준 전공의 근무 현원}6"
+        ],
+        "item_code_row": 3
+      },
+      "message": "'직접입력' 칸(6행)이 비어 있습니다. 숫자를 입력하세요(없으면 0).",
+      "basis": "가이드라인: 입력 값이 비어 있으면 안 됩니다. 작성법 2: 직접입력이라고 된 부분만 실제 숫자를 입력",
+      "exceptions": [
+        {
+          "cells": [
+            "{E-3-5|수료자}6"
+          ],
+          "basis": "E-3 '전공의와 전문의 면담' 구역의 칸으로, 병원이 작성하지 않음",
+          "basis_kind": "guideline",
+          "note": "수련간사 회신 2026-12-08: 확인표에 잘못 체크한 칸, 병원이 작성하지 않는 탭이라 제외. 이전 규칙 S-GH6(WARNING) 삭제. 25개 병원 모두 빈칸이었음"
+        }
+      ]
+    },
+    {
+      "id": "S-WRONGROW-01",
+      "type": "dtype",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "sheet": "전체",
+        "ranges_from_rule": "S-REQ-DIRECT",
+        "check": "number_in_guide_row",
+        "guide_row": 7
+      },
+      "message": "숫자가 안내 문구 칸(7행)에 입력되어 있습니다. 바로 위 칸(6행)에 입력해야 합니다.",
+      "basis": "작성법 2: 직접입력이라고 된 부분만 실제 숫자 입력. 7행은 안내 문구 칸이며 숫자는 6행에 적음",
+      "note": "실제 심사에서도 안내 문구 칸(7행)에 적은 숫자를 6행으로 옮긴 사례가 있음"
+    },
+    {
+      "id": "S-DTYPE-NUM",
+      "type": "dtype",
+      "level": "ERROR",
+      "enabled": true,
+      "level_if_unreferenced": "WARNING",
+      "target": {
+        "sheet": "전체",
+        "ranges_from_rule": "S-REQ-DIRECT",
+        "dtype": "nonneg_number",
+        "accept_numeric_text": true
+      },
+      "message": "숫자만 입력해야 하는 칸에 글자가 들어 있습니다(예: 'O년 O개월'처럼 쓰지 말고 숫자만).",
+      "message_referenced": "이 칸은 자동계산 수식에 쓰이므로 글자가 있으면 점수가 계산되지 않습니다.",
+      "basis": "작성법 2: 직접입력 칸은 실제 숫자 입력. 다른 칸의 자동계산이 이 칸을 쓰면 계산이 틀어지므로 반드시 고쳐야 함",
+      "note": "다른 수식이 참조하면 ERROR, 아니면 WARNING(개발자(남동우) 판단, 학회 확인 필요, 2026-11-26)"
+    },
+    {
+      "id": "S-DATE-HDR",
+      "type": "period",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "header_date",
+        "sheet": "전체",
+        "checks": [
+          {
+            "item": "A-2-1",
+            "cell": "{A-2-1|① 총 전문의 수 (지도전문의 교육 및 여부 상관 없이 소속된 모든 전문의 수)}4",
+            "ref": "staff_count_date"
+          },
+          {
+            "item": "A-2-5",
+            "cell": "{A-2-5|① 지도전문의 수}4",
+            "ref": "eval_may1"
+          },
+          {
+            "item": "A-3-1",
+            "cell": "{A-3-1}4",
+            "ref": "eval_may1"
+          },
+          {
+            "item": "C-1-1",
+            "cell": "{C-1-1|수련병원 정원책정 지도전문의로서의 경력 합산년수 (2026년 5/1일 기준)}4",
+            "ref": "eval_may1"
+          },
+          {
+            "item": "A-3-2",
+            "cell": "{A-3-2}4",
+            "ref": "prev_oct1"
+          },
+          {
+            "item": "B-2-3 b",
+            "cell": "{B-2-3|b. 2025년 10/ 1일 실제 근무 전공의 총 수}5",
+            "ref": "prev_oct1"
+          },
+          {
+            "item": "E-1",
+            "cell": "{E-1|전공의 수 (2025년 10/1일 기준 근무 현원)}4",
+            "ref": "prev_oct1"
+          },
+          {
+            "item": "E-2",
+            "cell": "{E-2 a|평가년도 (2026년) 2월말일 기준 전공의 근무 현원}5",
+            "ref": "feb_end"
+          }
+        ]
+      },
+      "message": "양식에 적힌 기준일과 점검 기준일이 다릅니다. 학회에서 배포한 올해 양식을 쓰는지 확인하세요.",
+      "basis": "기준일은 조사 연도(Y)에서 계산: 평가년도 5/1(A-2-5·A-3-1·C-1-1), 평가 전년도 10/1(A-3-2·B-2-3 b·E-1), 평가 전년도 9/30(A-2-1), 평가년도 2월 말일(E-2, 윤년 반영)"
+    },
+    {
+      "id": "S-FORMULA-01",
+      "type": "dtype",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "formula_replaced",
+        "reference": "data/forms/2026_formulas.json",
+        "sheets": [
+          "전체",
+          "논문"
+        ]
+      },
+      "message": "자동계산(회색) 칸의 수식이 값으로 바뀌었거나 지워졌습니다. 수기로 고친 것이라면 이유를 확인하세요.",
+      "basis": "작성법 2: 입력값 항목 회색으로 된 부분은 작성 및 수정하지 마시고. 논문 시트 E1: 회색칸은 자동계산함수가 적용된 곳"
+    },
+    {
+      "id": "S-EXCEL-ERR",
+      "type": "dtype",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "excel_error_value",
+        "sheets": [
+          "전체",
+          "논문",
+          "A-3-2",
+          "A-6"
+        ]
+      },
+      "message": "엑셀 오류값(#DIV/0!, #REF! 등)이 저장되어 있습니다. 입력 칸이 비었거나 수식이 깨졌을 수 있습니다.",
+      "basis": "가이드라인: 입력 값과 자동계산 결과가 숫자 형식에 맞아야 함",
+      "note": "숫자·형식 위반(작업 지시 6.1)"
+    },
+    {
+      "id": "S-SUM-01",
+      "type": "sum_match",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "pairs_from_surgery_sheets": true,
+        "pairs": [
+          {
+            "summary": "전체!{A-6-2}6",
+            "sheet_total": "'A-6'!N4"
+          },
+          {
+            "summary": "전체!{A-6-3}6",
+            "sheet_total": "'A-6'!N10"
+          },
+          {
+            "summary": "전체!{B-4-2}6",
+            "sheet_total": "논문!R2"
+          },
+          {
+            "summary": "전체!{A-3-2|평가전년도 전공의 총정원 (2025년 배정)}6",
+            "sheet_total": "'A-3-2'!B9"
+          },
+          {
+            "summary": "전체!{B-2-3|b. 2025년 10/ 1일 실제 근무 전공의 총 수}6",
+            "sheet_total": "'A-3-2'!C9"
+          },
+          {
+            "summary": "전체!{B-2-3|a. 2025년 외부 학술대회 총 참석 횟수}6",
+            "sheet_total": "'B-2-3'!F13"
+          }
+        ]
+      },
+      "message": "'전체' 시트 값과 증빙 시트 합계가 다릅니다.",
+      "basis": "가이드라인: 수술별 sheet로 이동, 수술명 확인, 합계 잘 기록되었는지 확인. DS6은 직접입력이지만 B-2-3 총 참석 횟수(F13)와 같아야 함"
+    },
+    {
+      "id": "A-6-ROWS-01",
+      "type": "rows_vs_total",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "from_surgery_sheets": true,
+        "first_row": 5,
+        "count_col": "D"
+      },
+      "message": "증빙 시트의 환자 행 수와 총 건수 칸 값이 다릅니다. 양측 수술(2건) 등 정당한 차이인지 확인하세요.",
+      "basis": "각 수술 시트 1행: '우측 칸에 총 건수 기재 (숫자만) 자동입력 안되니 철저히 확인해서 정확히 입력'. FAQ: 양측 고실·이하선 수술은 2건"
+    },
+    {
+      "id": "A-6-ESS-SIDES",
+      "type": "rows_vs_total",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "sheet": "b ESS",
+        "total": "I1",
+        "sum_col": "H",
+        "first_row": 5
+      },
+      "message": "부비동내시경수술: 소계(R+L) 열의 합과 총 건수가 다릅니다.",
+      "basis": "b ESS 시트 A3: 이 항목만 병변의 쪽수로 계산하여 양측 수술은 2건"
+    },
+    {
+      "id": "A-6-DATE-LIMIT",
+      "type": "period",
+      "level": "INFO",
+      "enabled": true,
+      "target": {
+        "from_surgery_sheets": true,
+        "date_col": "C",
+        "first_row": 5,
+        "check": "year_missing_limit"
+      },
+      "message": "수술 날짜가 'O월 O일' 형식이라 연도가 없어 {perf_period} 기간 검사를 자동으로 할 수 없습니다(연도가 적힌 행만 검사).",
+      "basis": "수술 시트 C4 머리글 '수술날짜 (O월 O일)'. 가이드라인: 실적 인정 기간 2025년 1~12월"
+    },
+    {
+      "id": "A-6-DATE-01",
+      "type": "period",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "from_surgery_sheets": true,
+        "date_col": "C",
+        "first_row": 5,
+        "period": "period_default",
+        "only_with_year": true
+      },
+      "message": "수술(검사) 날짜가 {perf_period} 밖입니다.",
+      "basis": "가이드라인: 실적 인정 기간 원칙 2025년 1~12월. 수술 시트마다 C열(수술날짜) 하나만 본다. 'k 수면무호흡' 시트의 C열은 PSG 시행일이며, 양압기 처방일(E)·수술일(F)은 검사하지 않는다: 시트 A3 산정기준 '(PSG 시행 날짜가 2025년이어야 함, 양압기 처방 및 수술 날짜는 2026년이어도 상관 없음)'"
+    },
+    {
+      "id": "A-6-PRIV-01",
+      "type": "evidence",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "from_surgery_sheets": true,
+        "name_col": "D",
+        "first_row": 5,
+        "check": "name_masked",
+        "mask_char": "*"
+      },
+      "message": "개인정보 가림 처리 확인: 환자 이름 가운데가 '*'로 가려지지 않은 것으로 보입니다.",
+      "basis": "작성법 6: 'A-6-4 연간 수술건수 증빙입력시 환자 이름은 중간에 *로 표시되도록 우측에 변환서식에 입력 후 복사하여 값입력만 넣어주시기 바랍니다.' 수술 시트 D4 머리글 '이름 (홍*동)'"
+    },
+    {
+      "id": "A-6-MIN-01",
+      "type": "threshold",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "checks": [
+          {
+            "cell": "전체!{A-6-4|a. 고실성형술 혹은 유양동 삭개술, 이소골성형술 (myringoplasty 제외) 30건 미만 과락}6",
+            "label": "고실성형술",
+            "min": 30
+          },
+          {
+            "cell": "전체!{A-6-4|b. 부비동 내시경수술 70건 미만 과락}6",
+            "label": "부비동내시경수술",
+            "min": 70
+          },
+          {
+            "cell": "전체!{A-6-4|c. 두경부 악성종양 근치수술 5건 미만 과락}6",
+            "label": "두경부악성종양근치술",
+            "min": 5
+          },
+          {
+            "cell": "전체!{A-6-4|h. 갑상선 적출술 5건 미만 과락}6",
+            "label": "갑상선 적출술",
+            "min": 5
+          }
+        ]
+      },
+      "message": "과락 기준 건수 미달입니다. 파견수련보고서로 충족 여부 확인이 필요합니다.",
+      "basis": "가이드라인 4.2) 과락제 필수 수술: 고실성형술 30, 부비동내시경수술 70, 두경부악성종양근치술 5, 갑상선 적출술 5"
+    },
+    {
+      "id": "A-6-DUP-01",
+      "type": "evidence",
+      "level": "INFO",
+      "enabled": true,
+      "target": {
+        "pairs": [
+          [
+            "b ESS",
+            "e 비중격"
+          ],
+          [
+            "e 비중격",
+            "g 외비성형술"
+          ]
+        ],
+        "patient_id_header": "등록번호|환자번호|병록번호|환자ID|진료번호",
+        "header_row": 4,
+        "name_col": "D",
+        "date_col": "C"
+      },
+      "message": "증빙 시트에 환자 식별 칸도, 이름·수술 날짜도 없어 같은 환자 중복(한쪽만 인정)을 자동으로 확인할 수 없습니다.",
+      "basis": "가이드라인 4.2) 부비동내시경수술-비중격성형술, 비중격성형술-외비성형술은 한 환자당 한쪽만 인정. FAQ e-1, e-6, g-1. 'e 비중격'·'g 외비성형술' 시트 A3 산정기준: 동시에 시행한 비중격 성형술은 양쪽 수술 중복산정 불인정(한쪽만 넣어야 함). 환자 식별 열이 없으면 가린 이름과 수술 날짜가 모두 같은 행을 찾음",
+      "note": "이름+날짜 대조는 익명화 J병원 평가표: 불인정 24행 모두 일치(2026-12-04 확인)"
+    },
+    {
+      "id": "A-6-DUP-02",
+      "type": "evidence",
+      "level": "WARNING",
+      "enabled": false,
+      "target": {
+        "check": "same_sheet_duplicate",
+        "first_row": 5,
+        "name_col": "D",
+        "date_col": "C",
+        "sheets": [
+          {
+            "sheet": "a 고실",
+            "label": "고실성형술"
+          },
+          {
+            "sheet": "d T&A",
+            "label": "편도·아데노이드"
+          },
+          {
+            "sheet": "f 환기관",
+            "label": "환기관삽입술"
+          },
+          {
+            "sheet": "g 외비성형술",
+            "label": "외비성형술"
+          },
+          {
+            "sheet": "l LMS",
+            "label": "후두미세수술"
+          }
+        ]
+      },
+      "message": "한 환자는 1건만 인정되니(양측·동시 수술 포함) 같은 환자라면 한 행으로 합치세요. 다른 환자라면 그대로 두세요.",
+      "basis": "각 시트 A3 산정기준. a 고실: 동일한 수술 날짜에 한 환자에서 고실성형술·유양동 삭개술·이소골성형술을 같이 한 환자는 1건. d T&A·g 외비성형술·l LMS: 한 환자는 1건만 인정. f 환기관: 동일한 날짜에 양측 한 환자는 1건만 인정. 이름이 가려져 있어 같은 날짜까지 같은 경우만 찾는다.",
+      "todo": "익명화 22개 병원 평가전 파일에서 87행이 걸렸으나 위원이 줄인 건수는 0이었다(같은 날 같은 가림 이름은 다른 환자일 수 있음). 근거가 생기기 전까지 끈다(2026-12-04).",
+      "note": "수련간사 회신 2026-12-08: T&A와 LMS는 같은 날 같은 환자여도 각각 인정. 편도·아데노이드를 같은 날 한 번에 하면 1건은 A-6-DUP-TA가 맡는다."
+    },
+    {
+      "id": "A-6-DUP-TA",
+      "type": "evidence",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "split_procedure",
+        "sheet": "d T&A",
+        "label": "편도·아데노이드",
+        "first_row": 5,
+        "name_col": "D",
+        "date_col": "C",
+        "cols": [
+          "E",
+          "F"
+        ],
+        "parts": [
+          "adenoid|아데노이드|\\bA\\b",
+          "tonsil|편도|\\bT\\b"
+        ]
+      },
+      "message": "편도절제술과 아데노이드절제술을 같은 날 한 번에 했으면 1건입니다(다른 날 했으면 2건). 같은 환자라면 한 행으로 합치세요. 다른 환자라면 그대로 두세요.",
+      "basis": "d T&A 시트 A3 산정기준: 한 환자는 1건만 인정. 편도절제술과 아데노이드절제술은 같은 날 함께 하면 1건, 다른 날 하면 2건",
+      "note": "수련간사 회신 2026-12-08. 아데노이드만 적은 행과 편도 행이 같은 이름·날짜로 있을 때만 본다. 편도+T&A(10묶음)·T&A+T&A(17묶음)는 가린 이름이 같은 다른 환자일 수 있어 보지 않는다(23개 병원 평가전 기준 2건)."
+    },
+    {
+      "id": "A-6-EXCL-01",
+      "type": "evidence",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "exclusion_keywords",
+        "first_row": 5,
+        "key_col": "D",
+        "sheets": [
+          {
+            "sheet": "a 고실",
+            "label": "고실성형술",
+            "cols": [
+              "E",
+              "F"
+            ],
+            "pattern": "\\bmyringoplasty\\b",
+            "unless": "tympanoplasty|mastoid|ossiculo|canal\\s*wall|\\bCW[UD]\\b",
+            "reason": "Myringoplasty는 제외됩니다."
+          },
+          {
+            "sheet": "b ESS",
+            "label": "부비동내시경수술",
+            "cols": [
+              "E",
+              "F",
+              "G"
+            ],
+            "pattern": "\\bpolypectomy\\b",
+            "unless": "antrostomy|ethmoid|sphenoid|frontal|maxill|sinusotomy|uncinectomy|caldwell|\\bF?ESS\\b|sinus\\s*surgery",
+            "reason": "단순 비용절제술은 제외됩니다."
+          },
+          {
+            "sheet": "c 두경부악성",
+            "label": "두경부악성종양",
+            "cols": [
+              "G"
+            ],
+            "pattern": "\\bthyroidectomy\\b|\\bthyroid\\s*(ca|cancer|carcinoma)\\b|\\bPTC\\b",
+            "unless": "laryngectomy|pharyngectomy|neck\\s*(lymphatic\\s*)?dissection|lymph\\s*node\\s*dissection|\\b(M?RND|SND|[MLC]ND|ACND|ND)\\b",
+            "reason": "갑상선 악성종양만 수술한 경우는 두경부악성이 아니라 갑상선 항목입니다. 경부청소술을 함께 했으면 그대로 두세요."
+          },
+          {
+            "sheet": "c 두경부악성",
+            "label": "두경부악성종양",
+            "cols": [
+              "E",
+              "F"
+            ],
+            "pattern": "\\b(biopsy|bx)\\b(?!\\s*:)|\\bLMS\\b|laryngo\\s*micro|micro\\s*laryngo",
+            "unless": "ectomy|neck\\s*(dissection|exploration)|\\b(M?RND|E?RND|SND|TORS|TOLOP)\\b|cordectomy|wide\\s*excision|resection",
+            "reason": "biopsy·LMS는 제외됩니다('bx:'처럼 병리를 적은 표기는 보지 않습니다)."
+          },
+          {
+            "sheet": "h 갑상선",
+            "label": "갑상선 적출술",
+            "cols": [
+              "E",
+              "F"
+            ],
+            "pattern": "parathyroid",
+            "unless": "(?<!para)thyroidectomy|\\blobectomy\\b",
+            "reason": "Parathyroidectomy는 갑상선 적출술에 넣을 수 없습니다."
+          },
+          {
+            "sheet": "h 갑상선",
+            "label": "갑상선 적출술",
+            "cols": [
+              "E",
+              "F"
+            ],
+            "pattern": "\\b(biopsy|bx)\\b(?!\\s*:)",
+            "unless": "(?<!para)thyroidectomy|\\blobectomy\\b",
+            "reason": "생검만 한 수술은 갑상선 적출술이 아닙니다."
+          },
+          {
+            "sheet": "i 두경부양성",
+            "label": "두경부양성종양",
+            "cols": [
+              "E",
+              "F",
+              "G"
+            ],
+            "pattern": "\\b(biopsy|bx)\\b(?!\\s*:)",
+            "unless": "paro\\w*ectomy|sistrunk|\\bSLG\\b|\\bSMG\\b|sublingual\\s*gland|submandibular\\s*gland|sialadenectomy|gland\\s*(excision|resection)|thyroidectomy|thyroglossal|TGDC|branchial|\\bBCC\\b|^(?![\\s\\S]*(\\blymph|\\bLN\\b|lymphaden|\\bnodes?\\b|follicular\\s*hyperplasia|reactive|negative\\s*for\\s*malignancy|kikuchi))[\\s\\S]*(excis|resect|ectomy|\\bex\\.?\\s*&)",
+            "reason": "림프절 절제·절개 생검(LN excisional/incisional biopsy)은 제외됩니다. 종양을 절제한 경우는 그대로 두세요."
+          },
+          {
+            "sheet": "i 두경부양성",
+            "label": "두경부양성종양",
+            "cols": [
+              "E",
+              "F",
+              "G"
+            ],
+            "pattern": "\\b(ranula|mucocele)\\b",
+            "unless": "paro\\w*ectomy|sistrunk|\\bSLG\\b|\\bSMG\\b|sublingual\\s*gland|submandibular\\s*gland|sialadenectomy|gland\\s*(excision|resection)",
+            "reason": "단순 ranula·mucocele은 제외됩니다(침샘 절제를 함께 했으면 그대로 두세요)."
+          },
+          {
+            "sheet": "i 두경부양성",
+            "label": "두경부양성종양",
+            "cols": [
+              "E",
+              "F",
+              "G"
+            ],
+            "pattern": "\\bpapilloma\\b|epiderm(al|oid)\\s*(inclusion\\s*)?cyst|preauricular\\s*(fistula|sinus|pit|cyst)",
+            "unless": "paro\\w*ectomy|sistrunk|\\bSLG\\b|\\bSMG\\b|sublingual\\s*gland|submandibular\\s*gland|sialadenectomy|gland\\s*(excision|resection)",
+            "reason": "papilloma·epidermal cyst·preauricular fistula는 제외됩니다."
+          },
+          {
+            "sheet": "i 두경부양성",
+            "label": "두경부양성종양",
+            "cols": [
+              "E",
+              "F",
+              "G"
+            ],
+            "pattern": "sialolith|\\bstones?\\b|sialendoscop|sialoendoscop",
+            "unless": "adenoma|tumou?r|parotidectomy|sialadenectomy|resection\\s*of\\s*(the\\s*)?(SMG|submand\\w*)|(SMG|submand\\w*\\s*gland)\\s*(\\(SMG\\)\\s*)?(excis|resect)",
+            "reason": "침샘 결석 제거는 종양 수술이 아니어서 제외됩니다(침샘을 절제했으면 그대로 두세요)."
+          },
+          {
+            "sheet": "i 두경부양성",
+            "label": "두경부양성종양",
+            "cols": [
+              "E",
+              "F",
+              "G"
+            ],
+            "pattern": "leukoplakia|dysplasia|fibroepithelial\\s*polyp|hyperkeratosis|granulation\\s*tissue|\\bulcer\\b|(epithelial|reactive)\\s*hyperplasia",
+            "unless": "paro\\w*ectomy|sistrunk|\\bSLG\\b|\\bSMG\\b|sublingual\\s*gland|submandibular\\s*gland|sialadenectomy|gland\\s*(excision|resection)|thyroglossal|TGDC|branchial|lymph",
+            "reason": "점막에 국한된 병변(병리: 백반증·이형성·섬유상피성 용종 등)은 제외됩니다."
+          },
+          {
+            "sheet": "i 두경부양성",
+            "label": "두경부양성종양",
+            "cols": [
+              "G"
+            ],
+            "pattern": "carcinoma|lymphoma|sarcoma|melanoma|\\bSCC\\b|\\bcancer\\b",
+            "reason": "병리 결과가 악성입니다. 악성 종양은 두경부양성에서 인정되지 않고, 심사에서 악성 시트로 옮겨 인정해 주지도 않습니다. 두경부악성 기준에 맞으면 그 시트에 옮겨 적으세요."
+          },
+          {
+            "sheet": "i 두경부양성",
+            "label": "두경부양성종양",
+            "cols": [
+              "E",
+              "F"
+            ],
+            "pattern": "^(?![\\s\\S]*(adenoma|warthin|lipoma|schwannoma|neuroma|hemangioma|lymphangioma|angiofibroma|neoplasm|cyst|castleman|\\bbx\\s*:|papilloma|fibroma|malformation))[\\s\\S]*\\bmass\\b",
+            "unless": "paro\\w*|sistrunk|\\bSLG\\b|\\bSMG\\b|sublingual\\s*gland|submandibular\\s*gland|sialadenectomy|thyroglossal|TGDC|branchial|\\bBCC\\b",
+            "blank": [
+              "G"
+            ],
+            "reason": "진단명이 'mass'뿐이고 병리 결과가 없습니다. 경부·구강 양성 종양은 병리 결과를 적어야 하며, 빠지면 불인정됩니다(예외 없음)."
+          },
+          {
+            "sheet": "j 청각재활",
+            "label": "청각재활",
+            "cols": [
+              "E",
+              "F"
+            ],
+            "pattern": "skull\\s*base|translabyrinth|middle\\s*cranial\\s*fossa|vestibular\\s*schwannoma|acoustic\\s*neuroma",
+            "reason": "두개저수술은 제외됩니다."
+          }
+        ]
+      },
+      "message": "서식 3행 제외 기준에 해당하면 빼고, 해당하지 않으면 그대로 두세요.",
+      "basis": "각 수술 시트 A3 포함·제외 기준(2026 서식). a: Myringoplasty 제외. b: 단순 비용절제술 제외. c: 갑상선 악성종양, biopsy, LMS, mass excision 제외. h: Parathyroidectomy 제외(FAQ). i: 전신마취 구강·두경부 종양만 산정, 병리 결과 명시 필요(neck mass excision 단순 표기에 병리 없으면 불인정), LN excisional/incisional biopsy·단순 ranula/mucocele/preauricular fistula/epidermal cyst/papilloma·피부/피하/점막 국한 병변 제외. j: 두개저수술 제외. 진단명·수술명·병리 글자로 찾은 후보이므로 해당 여부를 확인하세요",
+      "note": "i의 결석 제거·점막 병변·악성 병리는 '종양'·'점막 국한 병변 제외' 문구와 위원 제외 사례(익명화 K·U·J병원)로 만들었다. 단어만 보고 판단하므로 WARNING. 측정: docs/private/수술기준_위원일관성_2026-12-04.md 수련간사 회신 2026-12-08: 점막 국한 병변(leukoplakia·dysplasia·fibroepithelial polyp) 제외, 침샘 결석 제거 제외, 양성 시트의 악성은 옮겨 인정하지 않음, 갑상선암+경부청소술은 두경부악성·갑상선암만은 갑상선 항목으로 확정.",
+      "todo": "익명화 G~Y 평가 전·후로 만든 규칙이다(표본 내, docs/private/수술기준_위원일관성_2026-12-04.md). 전신마취 여부, c의 mass excision은 글자로 판별하기 어렵다. 갑상선암 + 경부청소술, 점막 병변 범위, 양성 시트의 악성 종양, 결석 제거는 위원마다 적용이 달라 학회 질의 대상이다. 한 행에는 경고를 한 번만 낸다."
+    },
+    {
+      "id": "A-6-PATH-01",
+      "type": "required",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "sheet": "i 두경부양성",
+        "first_row": 5,
+        "row_key_col": "D",
+        "cols": [
+          "E",
+          "F"
+        ],
+        "vague_pattern": "^\\s*(neck\\s*mass|mass\\s*excision)\\s*$",
+        "pathology_col": "G",
+        "diagnosis_col": "E"
+      },
+      "message": "두경부 양성종양: 진단명·수술명이 비었거나, 진단명이 병리 소견 없이 'Neck mass'처럼 적혀 있습니다. 불인정될 수 있습니다.",
+      "basis": "i 시트 E4 '진단명 (병리 소견 없이 Neck mass 로 표기할 경우 불인정 가능)', F4 '수술명 (병리 소견 없이 Mass excision 로 적을 경우 불인정)'. 진단명이 구체적이면(예: Lipoma) 수술명이 'Mass excision'이어도 해당하지 않음",
+      "note": "진단명이 구체적이면 경고하지 않음(오탐 검토 2026-11-26)"
+    },
+    {
+      "id": "A-6-OSA-01",
+      "type": "required",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "sheet": "k 수면무호흡",
+        "first_row": 5,
+        "row_key_col": "D",
+        "cols": [
+          "C"
+        ]
+      },
+      "message": "수면무호흡: PSG 시행일이 비어 있습니다.",
+      "basis": "가이드라인 4.2) A-6-4 k: 2025년 1~12월 PSG 시행 환자. FAQ k-4: PSG를 통해 진단된 수면무호흡 환자"
+    },
+    {
+      "id": "A-6-OSA-02",
+      "type": "required",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "sheet": "k 수면무호흡",
+        "first_row": 5,
+        "row_key_col": "D",
+        "any_of": [
+          "E",
+          "F"
+        ]
+      },
+      "message": "수면무호흡: 양압기 처방일과 수술일이 모두 비어 있습니다. PSG 후 양압기 또는 UPPP 이상 수술이 있어야 인정됩니다.",
+      "basis": "FAQ k-5: 'PSG를 하고 양압기나 UPPP 이상의 수술을 한 경우'에만 인정. 처방·수술일은 2026년이어도 됨(가이드라인 4.2)"
+    },
+    {
+      "id": "A-6-EVID-01",
+      "type": "evidence",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "sheet": "A-6",
+        "kinds": [
+          "embedded",
+          "hyperlink_external"
+        ]
+      },
+      "message": "A-6-2·A-6-3: 의무기록실 또는 원무팀 확인서 첨부가 보이지 않습니다. 별도 파일로 제출했다면 무시하세요.",
+      "basis": "A-6 시트 A13: '의무기록실 혹은 원무팀, 의료정보팀 등'의 확인서. 작성법 5: 첨부가 안되면 별도의 파일로 보내주셔도 됩니다"
+    },
+    {
+      "id": "A-2-2-RECALC",
+      "type": "recalc",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "supervisors": "전체!{A-2-1|② 정원책정 지도전문의 수}6",
+        "selection": "전체!{A-2-2}7",
+        "residents_by_year": "'A-3-2'!B4:B7",
+        "yes": "N-3 충족",
+        "no": "N-3 미충족"
+      },
+      "message": "A-2-2: 선택한 값이 n ≤ N-3 계산(n = 연차별 전공의 정원 중 최댓값)과 다릅니다. 이동수련자가 있으면 다를 수 있으니 확인하세요.",
+      "basis": "양식 전체!J4 원문: '평가 전년도 2025년 9/30일 기준 전공의 정원(n) 대비 정원책정 지도전문의(N)수가 n ≤ N-3를 충족하는가? * 이동수련자 제외한 최다 연차의 전공의 수 적용'. n = A-3-2 연차별 정원(1~4년차)의 최댓값, N = A-2-1 ② 정원책정 지도전문의 수. 이동수련자는 양식에서 구분할 수 없으니 해당하면 직접 확인하세요",
+      "note": "해석 확정 2026-11-26. 이동수련자를 구분할 수 없어 WARNING으로만 낸다"
+    },
+    {
+      "id": "B-5-RECALC",
+      "type": "recalc",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "checks": [
+          {
+            "cell": "전체!{B-5-1}6",
+            "num": [
+              "전체!{A-6-3}6"
+            ],
+            "den": "전체!{A-3-2|평가전년도 전공의 총정원 (2025년 배정)}6"
+          },
+          {
+            "cell": "전체!{B-5-2}6",
+            "num": [
+              "전체!{A-6-2}6"
+            ],
+            "den": "전체!{A-3-2|평가전년도 전공의 총정원 (2025년 배정)}6"
+          },
+          {
+            "cell": "전체!{B-5-3}6",
+            "num": [
+              "전체!{A-6-4|a. 고실성형술 혹은 유양동 삭개술, 이소골성형술 (myringoplasty 제외) 30건 미만 과락}6",
+              "전체!{A-6-4|b. 부비동 내시경수술 70건 미만 과락}6",
+              "전체!{A-6-4|c. 두경부 악성종양 근치수술 5건 미만 과락}6",
+              "전체!{A-6-4|h. 갑상선 적출술 5건 미만 과락}6"
+            ],
+            "den": "전체!{A-3-2|평가전년도 전공의 총정원 (2025년 배정)}6"
+          }
+        ],
+        "denominator_must_equal": "'A-3-2'!B9"
+      },
+      "message": "B-5: 양식 수식(진료 실적 ÷ 전공의 총 정원)으로 계산한 값과 다릅니다. 수식이 지워졌거나 값을 직접 고쳤는지 확인하세요.",
+      "basis": "논문주의사항 7): 'B-5 항목 전공의 수 대비 진료실적 : 전공의 총 정원수 (현 인원이 아닌)로 나눔'"
+    },
+    {
+      "id": "C-4-RECALC",
+      "type": "recalc",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "checks": [
+          {
+            "cell": "전체!{C-4-1}6",
+            "num": [
+              "전체!{B-4-2}6"
+            ],
+            "den": "전체!{A-2-1|① 총 전문의 수 (지도전문의 교육 및 여부 상관 없이 소속된 모든 전문의 수)}6"
+          }
+        ]
+      },
+      "message": "C-4: 양식 수식(논문 점수 ÷ 전체 시트의 총 전문의 수)으로 계산한 값과 다릅니다. 수식이 지워졌거나 값을 직접 고쳤는지 확인하세요.",
+      "basis": "가이드라인: '전공의 1인당, 전문의 1인당 논문점수 자동계산'. 논문주의사항 7): 'C-4 항목 전문의 논문실적 : 평가전년도 9/30일 기준 지도전문의 총수로 나눔 (전임의 1년차도 포함…)'. 양식 수식(FO6 = DZ6/H6)대로 다시 계산한 값과 다르면 수식이 훼손되었거나 값을 덮어쓴 것",
+      "note": "항목명은 '발표 논문 수'(B-4-3도 '논문 총 수')인데 양식 수식은 논문 '점수'(DZ6)로 나눈다. 계산은 양식 수식(점수 기준)을 따른다(2027 양식 문구 정비 건의, OPEN_QUESTIONS). 재계산 단계 ERROR 통일 2026-11-26"
+    },
+    {
+      "id": "B-4-3-RECALC",
+      "type": "recalc",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "checks": [
+          {
+            "cell": "전체!{B-4-3}6",
+            "num": [
+              "전체!{B-4-2}6"
+            ],
+            "den": "전체!{A-3-2|평가전년도 전공의 총정원 (2025년 배정)}6"
+          }
+        ]
+      },
+      "message": "B-4-3: 양식 수식(논문 점수 ÷ 전공의 총 정원)으로 계산한 값과 다릅니다. 수식이 지워졌거나 값을 직접 고쳤는지 확인하세요.",
+      "basis": "양식 수식 전체 EA6 = DZ6/Q6(평가전년도 발표 논문 점수/평가전년도 전공의 총 정원수). 분모는 B-5와 같은 전공의 총 정원",
+      "note": "항목명은 '논문 총 수'지만 DZ6은 논문 점수(논문!R2)다(2027 양식 문구 정비 건의, OPEN_QUESTIONS)"
+    },
+    {
+      "id": "B-2-3-RECALC",
+      "type": "recalc",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "checks": [
+          {
+            "cell": "전체!{B-2-3|a/b}8",
+            "num": [
+              "전체!{B-2-3|a. 2025년 외부 학술대회 총 참석 횟수}6"
+            ],
+            "den": "전체!{B-2-3|b. 2025년 10/ 1일 실제 근무 전공의 총 수}6"
+          }
+        ]
+      },
+      "message": "B-2-3 a/b: 양식 수식(외부 학술대회 총 참석 횟수 ÷ 10/1 기준 실제 근무 전공의 수)으로 계산한 값과 다릅니다. 수식이 지워졌거나 값을 직접 고쳤는지 확인하세요.",
+      "basis": "양식 수식 전체 DU8 = DS6/DT6(a/b). DU6 점수(1~4)는 DU8에서 양식 수식으로 정해진다"
+    },
+    {
+      "id": "P-PERIOD-MARFEB",
+      "type": "period",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "sheet": "B-2-3",
+        "first_row": 3,
+        "last_row": 12,
+        "date_col": "C",
+        "row_key_col": "F",
+        "period": "period_mar_feb",
+        "only_with_year": true
+      },
+      "message": "B-2-3: 학술대회 일시가 {marfeb_period} 밖입니다.",
+      "basis": "작성법 A6: 'A-3-3, A-10-3, B-2-3, E-2-b는 3월~2월까지임'"
+    },
+    {
+      "id": "P-PERIOD-A33",
+      "type": "period",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "sheet": "A-3-3",
+        "first_row": 4,
+        "date_col": "E",
+        "period": "period_mar_feb",
+        "check": "text_dates"
+      },
+      "message": "A-3-3: 파견기간에 적은 날짜가 {marfeb_period} 밖입니다.",
+      "basis": "작성법 A6: 'A-3-3, A-10-3, B-2-3, E-2-b는 3월~2월까지임'",
+      "note": "파견기간 칸은 개월 수만 적게 되어 있어 날짜를 적은 행만 검사한다. 2026-12-04 25개 병원 조사: 날짜를 적은 곳은 1곳, 모두 기간 안. A-10-3-d는 양식에 3월~2월이 고정되어 있어 검사하지 않는다(이전 P-PERIOD-LIMIT INFO 삭제)."
+    },
+    {
+      "id": "B-2-3-ROWS",
+      "type": "required",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "sheet": "B-2-3",
+        "first_row": 3,
+        "last_row": 12,
+        "row_key_col": "F",
+        "cols": [
+          "B",
+          "C",
+          "E"
+        ],
+        "row_key_nonzero": true
+      },
+      "message": "외부 학술대회: 참석 인원은 있는데 행사명·일시·참가자 이름이 비어 있습니다.",
+      "basis": "B-2-3 머리글(행사·일시·참가 전공의들 이름)",
+      "note": "실제 심사에서 B-2-3 중복·횟수 오류 수정 사례 있음"
+    },
+    {
+      "id": "B-2-3-KIND",
+      "type": "evidence",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "event_kind",
+        "sheet": "B-2-3",
+        "first_row": 3,
+        "last_row": 12,
+        "name_col": "B",
+        "date_col": "C",
+        "venue_col": "D",
+        "count_col": "F",
+        "linked_summary": "전체!{B-2-3|a. 2025년 외부 학술대회 총 참석 횟수}6",
+        "keywords": [
+          "심포지엄",
+          "심포지움",
+          "symposium",
+          "연수회",
+          "연수강좌",
+          "길라잡이",
+          "세미나",
+          "seminar",
+          "포럼",
+          "forum",
+          "집담회",
+          "증례학술대회"
+        ]
+      },
+      "message": "외부 학술대회: 정기학술대회가 아닐 수 있는 행사(심포지엄·연수회·세미나·포럼·집담회 등)입니다. 참석 횟수에 들어가는지 확인하세요.",
+      "basis": "B-2-3 시트 작성 방법 나: '아래 학회 주관 정기학술대회만 해당됨 (심포지움, 증례학술대회, 합동연수회 및 길라잡이, 전공의 연수강좌는 해당 안됨)', 다: '전공의 연수강좌, 길라잡이 등은 인정되지 않습니다'. 포럼·세미나·집담회는 전공의 수련 실적으로 인정되지 않으며, 본학회와 유관학회의 학술대회만 인정됨",
+      "note": "국제학술대회(워크샵)는 조건부 인정이라 B-2-3-INTL(INFO)로 분리. 포럼·세미나·집담회 불인정은 학회 확인(수련간사, 2026-11-27)"
+    },
+    {
+      "id": "B-2-3-INTL",
+      "type": "evidence",
+      "level": "INFO",
+      "enabled": true,
+      "target": {
+        "check": "event_kind",
+        "sheet": "B-2-3",
+        "first_row": 3,
+        "last_row": 12,
+        "name_col": "B",
+        "date_col": "C",
+        "venue_col": "D",
+        "count_col": "F",
+        "linked_summary": "전체!{B-2-3|a. 2025년 외부 학술대회 총 참석 횟수}6",
+        "keywords": [
+          "국제",
+          "international",
+          "워크숍",
+          "워크샵",
+          "workshop",
+          "congress",
+          "world"
+        ]
+      },
+      "message": "국제학술대회 인정 조건 확인: 국내 개최 국제학회는 대한의사협회 승인 국제학회만 인정되며, 명찰이나 등록영수증을 PDF로 B-2-3 시트에 첨부해야 합니다.",
+      "basis": "양식 B-2-3 시트 <작성 방법>(A14) '나. 외부 학술대회'(A19)의 B24: '국제학술대회 (워크샵) : 국내 개최 국제학회의 경우 대한의사협회 승인 국제학회에 한하며 증빙자료(명찰이나 등록영수증)를 PDF로 모아 본 쉬트에 첨부해야 함'. 같은 시트 A36 '라. 국제학술대회 증빙자료 이외는 별도 증빙자료 제출하지 않아도 됨', B37 '국제학회 참석 증빙 자료는 아래에 PDF로 첨부하세요'"
+    },
+    {
+      "id": "B-2-3-DUP",
+      "type": "evidence",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "event_duplicate",
+        "sheet": "B-2-3",
+        "first_row": 3,
+        "last_row": 12,
+        "name_col": "B",
+        "date_col": "C",
+        "venue_col": "D",
+        "count_col": "F",
+        "linked_summary": "전체!{B-2-3|a. 2025년 외부 학술대회 총 참석 횟수}6",
+        "max_days_apart": 3
+      },
+      "message": "외부 학술대회: 같은 학술대회를 날짜(일차)별로 나눠 적은 것으로 보입니다. 한 번만 세는지 확인하세요.",
+      "basis": "B-2-3 머리글 '전공의 1인당 외부 학술대회 참석횟수': 같은 학술대회는 여러 날 참석해도 한 번으로 셈",
+      "note": "실제 심사에서 같은 학술대회 I·II를 '중복'으로 0 처리한 사례(B병원)"
+    },
+    {
+      "id": "E-2-B",
+      "type": "required",
+      "level": "INFO",
+      "enabled": false,
+      "target": {
+        "sheet": "전체",
+        "cells": [
+          "{E-2 b|수료규정 충족 전공의수 (1년차 15개, 2년차 30개, 3년차 45개, 4년차 60개 이상 수강시 수료한 전공의로 카운팅)}6"
+        ]
+      },
+      "message": "E-2-b 이러닝 수료 규정 충족률",
+      "basis": "양식 전체!GB3 'b (2026년 수련실태조사 제외)', E-2 시트 A1 '(2026년 수련실태조사에서 제외)', 가이드라인 4.7"
+    },
+    {
+      "id": "P-REQ-01",
+      "type": "paper",
+      "level": "ERROR",
+      "enabled": true,
+      "target": {
+        "check": "claim_type"
+      },
+      "message": "논문: 저널종류(D열)가 비었거나 양식의 선택지가 아닙니다. 점수 자동계산에 쓰이는 칸입니다.",
+      "basis": "논문 시트 D3 '저널종류 (버튼)' 드롭다운. E열 점수 수식이 D열을 참조"
+    },
+    {
+      "id": "P-REQ-02",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "required_cols"
+      },
+      "message": "논문: 저널명 또는 출판일이 비어 있습니다.",
+      "basis": "가이드라인: 입력 값이 비어 있으면 안 됩니다. 논문주의사항 9): 출판연월일·권호 확인"
+    },
+    {
+      "id": "P-COUNT-01",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "author_counts"
+      },
+      "message": "논문: 저자 수(총 제1저자 수·해당 병원 제1저자 수·총 교신저자 수·해당 병원 교신저자 수)를 확인하세요.",
+      "basis": "논문주의사항 3): 제1저자·교신저자 수로 0.5/n, 0.5/m 배분. 해당 병원 저자 수는 총수보다 클 수 없음"
+    },
+    {
+      "id": "P-AUTH-ROLE",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "author_role"
+      },
+      "message": "논문: 해당 병원 저자 수에 전문의·전공의가 아닌 저자(연구원·대학원생 등)나 다른 과 의료진이 들어간 것으로 보입니다. 이런 저자는 점수에서 제외됩니다.",
+      "basis": "논문 점수 산정 기준: 전공의·교수 등의 신분이 아닌 '연구원', '다른 과 의료진'이 해당 병원 소속으로 주저자가 된 경우 점수에서 제외",
+      "note": "석준걸 교수 회신 2026-12-05. 직위(G·L)·소속(H·M) 칸으로 판단. 해당 병원 저자 수(J·O)가 점수 대상 저자 수보다 클 때만 경고(25개 병원 평가전 파일에서 병원들은 대부분 이미 0으로 적음)."
+    },
+    {
+      "id": "P-AUTH-ROSTER",
+      "type": "paper",
+      "level": "INFO",
+      "enabled": true,
+      "target": {
+        "check": "author_roster"
+      },
+      "message": "논문: 해당 병원 저자로 센 주저자가 전문의 명단(A-2-1·A-2-5)에 없습니다. 논문 투고 시점에 병원 소속의 이비인후과 의료진이 맞는지 확인하세요. 졸국·이직한 저자는 비고에 적으세요.",
+      "basis": "논문 점수 산정 기준: A-2-1, A-2-5 등 시트에 없는 이름이 주저자로 등재된 경우 졸국·이직한 소속 교수(또는 전공의)인지 확인. 논문 시트 R열 '비고 (퇴국, 사직연도 표시)'",
+      "note": "석준걸 교수 회신 2026-12-05. 전공의는 이름 명단 시트가 없어 대조하지 않음. 비고에 퇴국·이직·연도 표시가 있으면 뺌."
+    },
+    {
+      "id": "P-QYEAR-01",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "claimed_year"
+      },
+      "message": "논문: 기재한 출판일이 평가 대상 연도가 아닙니다. 정식 출판일 기준으로 확인하세요.",
+      "basis": "논문주의사항 1): 1월~12월까지 정식출판된 논문만 해당(Epub 날짜 아님)",
+      "note": "기준 연도는 reference.paper_year"
+    },
+    {
+      "id": "P-BIB-OFF",
+      "type": "paper",
+      "level": "INFO",
+      "enabled": true,
+      "target": {
+        "check": "lookup_off"
+      },
+      "message": "외부 서지 조회를 사용하지 않아 논문 서지(정식 출판·연도·형식·등재)는 확인하지 않았습니다.",
+      "basis": "화면의 '외부 서지 조회 사용' 설정"
+    },
+    {
+      "id": "P-BIB-FAIL",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "lookup_failed"
+      },
+      "message": "외부 서지 확인 불가: Crossref·PubMed 조회가 실패했습니다(네트워크 차단·시간 초과 등). 직접 확인하세요.",
+      "basis": "외부 서지 DB에 접속하지 못했습니다. 다른 검사는 그대로 진행했고, 이 논문만 서지 확인을 하지 못했습니다",
+      "note": "외부 조회 실패 시 검사를 멈추지 않고 해당 논문에만 표시(작업 지시 1.5)"
+    },
+    {
+      "id": "P-BIB-UNSURE",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "lookup_uncertain",
+        "domestic_level": "INFO"
+      },
+      "message": "자동 확인 불가: 서지 DB에서 확신할 만큼 일치하는 논문을 찾지 못했습니다. 아래 후보가 같은 논문인지 확인하세요.",
+      "basis": "Crossref·PubMed에서 제목·연도·저널이 충분히 일치하는 논문을 찾지 못한 경우입니다. 틀렸다는 뜻이 아니라 자동으로 확인하지 못했다는 뜻입니다. 국내지는 국문 제목 색인이 약해 찾지 못하는 경우가 많습니다",
+      "note": "기준: biblio.title_match. '불일치'가 아니라 '확인 불가'로 표시, 국내지는 INFO로 낮춤(개발자(남동우) 판단, 학회 확인 필요, 2026-11-26)"
+    },
+    {
+      "id": "P-DOI-01",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "doi_format"
+      },
+      "message": "논문: DOI 형식이 맞지 않거나 Crossref에서 찾을 수 없습니다.",
+      "basis": "가이드라인 4.3) B-4-2 서지 확인"
+    },
+    {
+      "id": "P-DOI-02",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "doi_title"
+      },
+      "message": "논문: 기재한 DOI의 서지 제목이 엑셀의 제목과 다릅니다.",
+      "basis": "가이드라인 4.3) B-4-2 서지 확인"
+    },
+    {
+      "id": "P-EPUB-01",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "epub"
+      },
+      "message": "정식 출판 전 논문은 불인정될 수 있음: 권·호·쪽(또는 논문번호)이 확인되지 않는 선출판(Epub/Online ahead of print)입니다.",
+      "basis": "논문주의사항 1): 권, 호수 및 페이지 나온 날 기준, Online ahead of print는 제외(온라인 전용 저널은 권·호 확인 시 인정)"
+    },
+    {
+      "id": "P-YEAR-01",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "formal_year"
+      },
+      "message": "정식 출판일이 평가 대상 연도가 아닙니다. 실적 기간 밖일 수 있으니 확인하세요.",
+      "basis": "논문주의사항 1): 1월~12월까지 정식출판된 논문(실적 연도 기준). 권·호 발행일 기준",
+      "note": "기준 연도 reference.paper_year(실적 연도, 학회 확인(수련간사, 2026-11-27)). 권호 연도 우선은 위원 판정(익명화 K·O·U병원, 2026-12-04)"
+    },
+    {
+      "id": "P-TYPE-01",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "letter"
+      },
+      "message": "불인정 형식: 서지 유형이 Letter·Editorial·Comment입니다. Letter to the editor는 인정되지 않을 수 있습니다.",
+      "basis": "논문주의사항 5): Letter to the editor는 논문형식 여부 상관없이 인정하지 않음"
+    },
+    {
+      "id": "P-TYPE-02",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "claim_original"
+      },
+      "message": "원저로 기재했으나 서지 유형이 종설·증례입니다. 한이인지 원저 가중치가 적용되지 않을 수 있습니다.",
+      "basis": "논문주의사항 6): 한이인지 Review article, Case report 등은 원저가 아닌 증례 점수로 인정"
+    },
+    {
+      "id": "P-JOUR-KCI",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "kci"
+      },
+      "message": "국내지로 기재했으나 KCI 등재(후보)지·유관학회지 목록에서 찾지 못했습니다. 인정 대상 학술지인지 확인하세요.",
+      "basis": "논문주의사항 4): 한국연구재단 등재·등재후보지, 유관학회지 이외 제외. 한국연구재단 공개 KCI 목록과 학회 유관학회지 목록으로 확인",
+      "note": "KCI 목록 기준일은 data/journals/kci.json의 as_of. 학회 기준 목록은 따로 없음(학회 확인(수련간사, 2026-11-27))"
+    },
+    {
+      "id": "P-JOUR-DEFUNCT",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "discontinued_journal"
+      },
+      "message": "현재 발행되지 않는 학술지입니다. 학술지명을 확인하세요.",
+      "basis": "유관학회지 목록에서 더 발행되지 않는 학술지입니다. 예: 대한기관식도과학회지는 2014년부터 CEO(Clinical and Experimental Otorhinolaryngology)로 통합되어 발행되지 않음",
+      "note": "목록: data/journals/kci_related.json의 discontinued. 대한기관식도과학회지 KCI 미등재, 옛 pISSN 1226-0916(학회 확인(수련간사, 2026-11-27))"
+    },
+    {
+      "id": "P-JOUR-SCIE",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "scie"
+      },
+      "message": "SCI/SCIE로 기재했으나 불러온 SCIE 목록에서 찾지 못했습니다(또는 ESCI 단독·미등재·확인 전으로 적힌 저널). 등재 여부를 확인하세요.",
+      "basis": "논문주의사항 4): SCIE 등재지. ESCI만 등재된 저널은 SCIE가 아님",
+      "note": "목록은 학회 내부 CLI(--scie)로 불러온 파일 기준"
+    },
+    {
+      "id": "P-JOUR-SCIE-SKIP",
+      "type": "paper",
+      "level": "INFO",
+      "enabled": true,
+      "target": {
+        "check": "scie_skip"
+      },
+      "message": "SCI/SCIE로 기재한 논문입니다. 'MJL에서 확인' 링크(Clarivate Master Journal List)에서 Web of Science Core Collection 항목이 Science Citation Index Expanded인지 확인하세요. Emerging Sources Citation Index(ESCI)만 있으면 SCI/SCIE로 인정되지 않습니다.",
+      "basis": "논문주의사항 4): SCIE 등재지. ESCI(Emerging Sources Citation Index)만 등재된 저널은 SCIE가 아님",
+      "note": "SCIE 공개 조회 수단이 없고 Clarivate 목록은 재배포하지 않음(작업 지시 7.2, 학회가 병원에 목록을 줄 수 없음 2026-12-04). ESCI 단독 0점은 위원 판정(익명화 C병원)"
+    },
+    {
+      "id": "P-AUTH-01",
+      "type": "paper",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "check": "co_first"
+      },
+      "message": "공동 제1저자(동등 기여) 표시가 서지에 있는데 총 제1저자 수가 1로 적혀 있습니다. 표시 누락인지 확인하세요.",
+      "basis": "논문주의사항 2): 공동 교신, 공동 1저자의 경우 엑셀에 표시. 서지의 EqualContrib 표시는 공동 교신일 수도 있음(가능한 범위의 점검)"
+    },
+    {
+      "id": "P-PRED-01",
+      "type": "paper",
+      "level": "INFO",
+      "enabled": true,
+      "target": {
+        "check": "predatory"
+      },
+      "message": "수련위원회 심의 대상이 될 수 있음: 적절한 논문 형식을 갖추지 못한 짧은 증례(예: ENT Journal Clinic 계열 1~2쪽)로 보입니다.",
+      "basis": "논문주의사항 5): 적절한 논문 형식을 갖추지 못한 부실한 논문은 수련위원회에서 심의하여 불인정 될 수 있음"
+    },
+    {
+      "id": "P-EVID-01",
+      "type": "evidence",
+      "level": "WARNING",
+      "enabled": true,
+      "target": {
+        "sheet": "논문",
+        "first_row": 4,
+        "row_key_col": "B",
+        "attachment_col": "T",
+        "kinds": [
+          "embedded"
+        ]
+      },
+      "message": "이 논문 행에 표지 PDF 첨부가 보이지 않습니다. 칼라 인쇄물로 따로 제출했다면 무시하세요.",
+      "basis": "논문주의사항 9): '논문 페이지를 PDF로 첨부하거나 칼라 인쇄물로 제출해야 함'"
+    }
+  ],
+  "papers": {
+    "sheet": "논문",
+    "header_row": 3,
+    "first_row": 4,
+    "last_row": 100,
+    "columns": {
+      "title": "B",
+      "journal": "C",
+      "claim_type": "D",
+      "first_author_total": "I",
+      "first_author_local": "J",
+      "corr_total": "N",
+      "corr_local": "O",
+      "submitted": "P",
+      "published": "Q",
+      "note": "R",
+      "first_author": "F",
+      "first_author_role": "G",
+      "first_author_affil": "H",
+      "corr_author": "K",
+      "corr_role": "L",
+      "corr_affil": "M"
+    },
+    "doi_header": "^(doi|pmid|doi\\s*/\\s*pmid)$",
+    "claim_options": [
+      "SCI/SCIE",
+      "한이인지(원저/전공의1저자)",
+      "한이인지(원저)",
+      "한이인지(증례/종설)",
+      "연구재단등재(후보)지",
+      "유관학회지"
+    ],
+    "claims": {
+      "scie": [
+        "SCI/SCIE"
+      ],
+      "kci": [
+        "한이인지(원저/전공의1저자)",
+        "한이인지(원저)",
+        "한이인지(증례/종설)",
+        "연구재단등재(후보)지"
+      ],
+      "related": [
+        "유관학회지"
+      ],
+      "original": [
+        "한이인지(원저/전공의1저자)",
+        "한이인지(원저)"
+      ]
+    },
+    "letter_types": [
+      "letter",
+      "editorial",
+      "comment"
+    ],
+    "non_original_types": [
+      "review",
+      "case report",
+      "case-report"
+    ],
+    "predatory": {
+      "journals": [
+        "Ear, Nose & Throat Journal",
+        "Ear Nose Throat J",
+        "ENT Journal",
+        "Ear, Nose and Throat Journal"
+      ],
+      "title_keywords": [
+        "clinic",
+        "otoscopic"
+      ],
+      "max_pages": 2
+    },
+    "journal_lists": {
+      "kci": "data/journals/kci.json",
+      "related": "data/journals/kci_related.json",
+      "kci_aliases": "data/journals/kci_aliases.json"
+    },
+    "authors": {
+      "physician_role": "전문의|전공의|교수|임상강사|전임의|펠로우|fellow|강사|의사|레지던트|resident|과장",
+      "other_dept": "내과|외과|산부인과|영상|병리|가정의학|정신|소아|안과|피부|비뇨|재활|마취|신경과|치과|성형|응급|방사선|진단검사|핵의학|예방의학|직업환경|간호|보건|공학|공과|자연과학|인문|정보|통계|약학|clinic|연구원|연구소|연구센터|의생명|의과학|생명과학|대학원|학과",
+      "eligible_dept": "이비인후|인후과|ENT|otorhino|otolaryng|두경부|head\\s*and\\s*neck",
+      "roster_skip_role": "전공의|레지던트|resident",
+      "left_note": "퇴국|퇴직|사직|이직|전출|근무|졸국|(19|20)\\d\\d",
+      "roster": [
+        {
+          "sheet": "A-2-1",
+          "cols": [
+            "B"
+          ],
+          "first_row": 5
+        },
+        {
+          "sheet": "A-2-5",
+          "cols": [
+            "B"
+          ],
+          "first_row": 5
+        },
+        {
+          "sheet": "논문",
+          "cols": [
+            "Y",
+            "Z"
+          ],
+          "first_row": 4
+        }
+      ]
+    }
+  },
+  "rules_version": "2026.12.0"
+}
